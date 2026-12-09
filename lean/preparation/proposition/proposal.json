@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does equation (5.8) hold for every integer $k\\ge 0$ and every $w\\in\\mathbb{C}$ with $\\operatorname{Re}w>0$?",
+      "id": "domain-and-order",
+      "lean_fragment": "∀ (k : ℕ) (w : ℂ), 0 < w.re →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "S(f)&=\\sum_{m=1}^{\\infty}\\left(\\lim_{T\\to+\\infty}\\int_0^T f(t)\\cos(2\\pi mt)\\,dt\\right),",
+      "id": "cosine-integral-series",
+      "lean_fragment": "private noncomputable def cosineIntegralSeries (f : ℝ → ℂ) : ℂ :=\n  ∑' n : ℕ, limUnder atTop (fun T : ℝ ↦\n    ∫ t in (0 : ℝ)..T, f t * (Real.cos ((2 * Real.pi) * ((n : ℝ) + 1) * t) : ℂ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "P_{w,z}(t)&=\\frac{1}{(t-iw)^{2z+1}}+\\frac{1}{(t+iw)^{2z+1}},",
+      "id": "power-kernel",
+      "lean_fragment": "private noncomputable def powerPair (w z : ℂ) (t : ℝ) : ℂ :=\n  1 / ((t : ℂ) - Complex.I * w) ^ (2 * z + 1) +\n    1 / ((t : ℂ) + Complex.I * w) ^ (2 * z + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Q_{k,w}(t)&=\\frac{\\log^k(t-iw)}{t-iw}+\\frac{\\log^k(t+iw)}{t+iw}.",
+      "id": "logarithmic-kernel",
+      "lean_fragment": "private noncomputable def logPair (k : ℕ) (w : ℂ) (t : ℝ) : ℂ :=\n  Complex.log ((t : ℂ) - Complex.I * w) ^ k / ((t : ℂ) - Complex.I * w) +\n    Complex.log ((t : ℂ) + Complex.I * w) ^ k / ((t : ℂ) + Complex.I * w)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\frac{(-2)^{k-2}}{iw}\\bigl(\\log^k(-iw)-\\log^k(iw)\\bigr).",
+      "id": "printed-addend",
+      "lean_fragment": "private noncomputable def printedAddend (k : ℕ) (w : ℂ) : ℂ :=\n  (-2 : ℂ) ^ ((k : ℤ) - 2) / (Complex.I * w) *\n    (Complex.log (-(Complex.I * w)) ^ k - Complex.log (Complex.I * w) ^ k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\lim_{z\\to 0}\\frac{d^k}{dz^k}S(P_{w,z})\n=\n(-2)^k S(Q_{k,w})+\n\\frac{(-2)^{k-2}}{iw}\\bigl(\\log^k(-iw)-\\log^k(iw)\\bigr).",
+      "id": "derivative-limit-and-equality",
+      "lean_fragment": "Tendsto (iteratedDeriv k (fun z ↦ cosineIntegralSeries (powerPair w z)))\n      (𝓝[≠] (0 : ℂ))\n      (𝓝 ((-2 : ℂ) ^ k * cosineIntegralSeries (logPair k w) + printedAddend k w))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-77404c16c1b924200bce4221837427bb1e872b5f",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target fixes the iterated complex derivative of the series of improper integrals, its punctured limit, and all terms of the printed right side. The proof adapter negates that proposition by specializing to the positive real axis.",
+      "credit": "Shashank Chorge, Atul Dixit and Gaurav Kumar print (5.8) in Corollary 5.3 and propose the extension in arXiv:2612.05967v1. TrureTuring supplies the formal counterexample and the corrected right-half-plane identity.",
+      "motivation": "Section 10(1) asks whether the cosine-integral differentiation identity printed as (5.8) still holds when the positive real parameter ranges over the complex right half-plane.",
+      "statement": "Does equation (5.8) hold for every integer $k\\ge 0$ and every $w\\in\\mathbb{C}$ with $\\operatorname{Re}w>0$? The proposed identity is\n\n$$\n\\lim_{z\\to 0}\\frac{d^k}{dz^k}S(P_{w,z})\n=\n(-2)^k S(Q_{k,w})+\n\\frac{(-2)^{k-2}}{iw}\\bigl(\\log^k(-iw)-\\log^k(iw)\\bigr).\n$$",
+      "title": "Does the cosine-integral identity in Chorge–Dixit–Kumar Corollary 5.3 extend to the right half-plane?"
+    },
+    "zh": {
+      "contribution": "Lean 题面固定逐项广义积分组成的级数、复导数的去心极限，以及印刷公式的完整右侧。否证通过限制到正实轴调用固定的上游声明。",
+      "credit": "Shashank Chorge、Atul Dixit 和 Gaurav Kumar 在 arXiv:2612.05967v1 的推论 5.3 给出式 (5.8)，并在第 10 节提出推广。TrureTuring 给出形式化反例及右半平面上的修正式。",
+      "motivation": "论文第 10 节第 (1) 项提出，将式 (5.8) 中的正实参数推广到复右半平面后，余弦广义积分级数的求导恒等式是否仍成立。",
+      "statement": "对每个非负整数 $k$ 和每个满足 $\\operatorname{Re}w>0$ 的复数 $w$，原式 (5.8) 是否成立？等式如下。\n\n$$\n\\lim_{z\\to 0}\\frac{d^k}{dz^k}S(P_{w,z})\n=\n(-2)^k S(Q_{k,w})+\n\\frac{(-2)^{k-2}}{iw}\\bigl(\\log^k(-iw)-\\log^k(iw)\\bigr).\n$$",
+      "title": "Chorge–Dixit–Kumar 推论 5.3 的余弦积分恒等式能否推广到右半平面？"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-090358-81C7-ChorgeDixitKumarCosineIntegralRightHalfPlane",
+  "review_scope": {
+    "boundary_cases": "Positive real part excludes the imaginary axis and makes the shifts avoid the principal branch cut. At k=0 the extra addend is zero and at k=1 its prefactor uses the inverse of −2.",
+    "correspondence": {
+      "conclusion": "The punctured limit of the k-th complex derivative of the power-kernel series equals the scaled logarithmic series plus the printed addend.",
+      "correspondence": "The frozen definitions match both displayed integrands, the positive frequencies and the full printed right side. Tendsto binds the actual punctured limit as the displayed formula requires.",
+      "definitions": "Both series sum separately evaluated improper cosine integrals. The power and logarithmic kernels use principal branches and the exponent k−2 on −2 uses integer subtraction.",
+      "hypotheses": "The frozen target uses every natural k and every complex w with positive real part, exactly the domain proposed in the final sentence of Section 10(1).",
+      "reviewer": "site-review-AON8QZY9MiL2P6zNAptF4FPtCBganeCM-6pTE_Me-Mk",
+      "scope": "The p. 34 extension sentence determines the target. The preceding sentence requests a direct proof of the real-parameter corollary. The p. 19 footnote concerns the cited auxiliary identity (5.10).",
+      "source_statement": "Section 10(1), p. 34, asks whether the result of Corollary 5.3 extends to Re(w)>0. The displayed equation (5.8) on p. 18 supplies the formula and all nonnegative orders."
+    },
+    "dependencies": "Target imports Mathlib for principal branches, integrals, summation and complex derivative limits. The separate proof adapter cites TrureTuring commit 837f9c718ae0607cf45876459311ba4677717d22 for the refutation.",
+    "domains": "The integration and truncation variables are real. The derivative parameter and the shifted parameter are complex. The natural frequency index is shifted by one and the derivative order includes zero.",
+    "nonvacuity": "On the whole right half-plane the corrected upstream theorem proves the improper integrals and sums converge on the parameter neighborhood relevant to the target. Its counterexample lies at k=1 and w=1.",
+    "preparer": "site-publication-77404c16c1b924200bce4221837427bb1e872b5f",
+    "reviewer": "site-review-AON8QZY9MiL2P6zNAptF4FPtCBganeCM-6pTE_Me-Mk",
+    "source_sha256": "d87dabbdedfc0e81102e6b05abd4111ee224216df843b0be5677b5ce0ee77084",
+    "target_digest": "fbf0643a21f968094856ce75593d7fe651f65a469fef393e96fda6df06b87b65"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Shashank Chorge",
+      "Atul Dixit",
+      "Gaurav Kumar"
+    ],
+    "locator": "arXiv:2612.05967v1, §10(1), p. 34, final sentence, referring to Corollary 5.3, equation (5.8), p. 18.",
+    "path": "README.md",
+    "prior_credit": "Chorge, Dixit and Kumar present (5.8) for positive real w in Corollary 5.3 and ask about the right half-plane in §10(1). At the pinned revision, TrureTuring's result refutes the printed equality at k = 1 and w = 1, and corrected proves convergence and the identity obtained by removing its last addend throughout the right half-plane.",
+    "revision": "77404c16c1b924200bce4221837427bb1e872b5f",
+    "sha256": "d87dabbdedfc0e81102e6b05abd4111ee224216df843b0be5677b5ce0ee77084"
+  },
+  "source_digest": "d87dabbdedfc0e81102e6b05abd4111ee224216df843b0be5677b5ce0ee77084",
+  "sources": {
+    "README.md": {
+      "sha256": "d87dabbdedfc0e81102e6b05abd4111ee224216df843b0be5677b5ce0ee77084"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Filter\nopen scoped Topology\n\n/-!\nThe integral and kernel definitions follow TrureTuring (Apache-2.0),\n`D5/S3/Analytic/Fourier/ChorgeCosineRefutation.lean` at\n`837f9c718ae0607cf45876459311ba4677717d22`.\n-/\n\n/-- The sum of the improper cosine integrals, indexed by the frequency number `n + 1`. -/\nprivate noncomputable def cosineIntegralSeries (f : ℝ → ℂ) : ℂ :=\n  ∑' n : ℕ, limUnder atTop (fun T : ℝ ↦\n    ∫ t in (0 : ℝ)..T, f t * (Real.cos ((2 * Real.pi) * ((n : ℝ) + 1) * t) : ℂ))\n\n/-- The power kernel in the series differentiated in (5.8). -/\nprivate noncomputable def powerPair (w z : ℂ) (t : ℝ) : ℂ :=\n  1 / ((t : ℂ) - Complex.I * w) ^ (2 * z + 1) +\n    1 / ((t : ℂ) + Complex.I * w) ^ (2 * z + 1)\n\n/-- The logarithmic kernel on the right-hand side of (5.8). -/\nprivate noncomputable def logPair (k : ℕ) (w : ℂ) (t : ℝ) : ℂ :=\n  Complex.log ((t : ℂ) - Complex.I * w) ^ k / ((t : ℂ) - Complex.I * w) +\n    Complex.log ((t : ℂ) + Complex.I * w) ^ k / ((t : ℂ) + Complex.I * w)\n\n/-- The final addend of (5.8), including its integer exponent at orders zero and one. -/\nprivate noncomputable def printedAddend (k : ℕ) (w : ℂ) : ℂ :=\n  (-2 : ℂ) ^ ((k : ℤ) - 2) / (Complex.I * w) *\n    (Complex.log (-(Complex.I * w)) ^ k - Complex.log (Complex.I * w) ^ k)\n\n/-- The right-half-plane extension of the printed identity proposed in §10(1). -/\ndef wishpool_target_prop : Prop :=\n  ∀ (k : ℕ) (w : ℂ), 0 < w.re →\n    Tendsto (iteratedDeriv k (fun z ↦ cosineIntegralSeries (powerPair w z)))\n      (𝓝[≠] (0 : ℂ))\n      (𝓝 ((-2 : ℂ) ^ k * cosineIntegralSeries (logPair k w) + printedAddend k w))\n",
+    "state": "preparing",
+    "target_digest": "fbf0643a21f968094856ce75593d7fe651f65a469fef393e96fda6df06b87b65"
+  },
+  "target_id": "proposition"
+}
