@@ -24,6 +24,30 @@
           "value": "这道题检验原式的末项是否与振荡广义积分级数的复导数极限相容。"
         }
       },
+      "review": {
+        "boundary_cases": "Positive real part excludes the imaginary axis and makes the shifts avoid the principal branch cut. At k=0 the extra addend is zero and at k=1 its prefactor uses the inverse of −2.",
+        "correspondence": {
+          "conclusion": "The punctured limit of the k-th complex derivative of the power-kernel series equals the scaled logarithmic series plus the printed addend.",
+          "correspondence": "The frozen definitions match both displayed integrands, the positive frequencies and the full printed right side. Tendsto binds the actual punctured limit as the displayed formula requires.",
+          "definitions": "Both series sum separately evaluated improper cosine integrals. The power and logarithmic kernels use principal branches and the exponent k−2 on −2 uses integer subtraction.",
+          "hypotheses": "The frozen target uses every natural k and every complex w with positive real part, exactly the domain proposed in the final sentence of Section 10(1).",
+          "reviewer": "site-review-AON8QZY9MiL2P6zNAptF4FPtCBganeCM-6pTE_Me-Mk",
+          "scope": "The p. 34 extension sentence determines the target. The preceding sentence requests a direct proof of the real-parameter corollary. The p. 19 footnote concerns the cited auxiliary identity (5.10).",
+          "source_statement": "Section 10(1), p. 34, asks whether the result of Corollary 5.3 extends to Re(w)>0. The displayed equation (5.8) on p. 18 supplies the formula and all nonnegative orders."
+        },
+        "dependencies": "Target imports Mathlib for principal branches, integrals, summation and complex derivative limits. The separate proof adapter cites TrureTuring commit 837f9c718ae0607cf45876459311ba4677717d22 for the refutation.",
+        "domains": "The integration and truncation variables are real. The derivative parameter and the shifted parameter are complex. The natural frequency index is shifted by one and the derivative order includes zero.",
+        "evidence": {
+          "audit_sha256": "dc8cfbcfe048104a8de225c3b307cdc3188c74f413b4d124402b8b750330c7ba",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1aaab9ace928cb1f62de078e3672f437346e0171dee49fe8fef53f753c5891aa"
+        },
+        "nonvacuity": "On the whole right half-plane the corrected upstream theorem proves the improper integrals and sums converge on the parameter neighborhood relevant to the target. Its counterexample lies at k=1 and w=1.",
+        "preparer": "site-publication-77404c16c1b924200bce4221837427bb1e872b5f",
+        "reviewer": "site-review-AON8QZY9MiL2P6zNAptF4FPtCBganeCM-6pTE_Me-Mk",
+        "source_sha256": "d87dabbdedfc0e81102e6b05abd4111ee224216df843b0be5677b5ce0ee77084",
+        "target_digest": "fbf0643a21f968094856ce75593d7fe651f65a469fef393e96fda6df06b87b65"
+      },
       "source": {
         "authors": [
           "Shashank Chorge",
@@ -36,7 +60,7 @@
         "revision": "77404c16c1b924200bce4221837427bb1e872b5f",
         "sha256": "d87dabbdedfc0e81102e6b05abd4111ee224216df843b0be5677b5ce0ee77084"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "fbf0643a21f968094856ce75593d7fe651f65a469fef393e96fda6df06b87b65"
     }
   }
