@@ -9,5 +9,35 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-090358-81C7-ChorgeDixitKumarCosineIntegralRightHalfPlane",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does equation (5.8) hold for every integer $k\\ge 0$ and every $w\\in\\mathbb{C}$ with $\\operatorname{Re}w>0$? The proposed identity is\n\n$$\n\\lim_{z\\to 0}\\frac{d^k}{dz^k}S(P_{w,z})\n=\n(-2)^k S(Q_{k,w})+\n\\frac{(-2)^{k-2}}{iw}\\bigl(\\log^k(-iw)-\\log^k(iw)\\bigr).\n$$",
+          "title": "Does the cosine-integral identity in Chorge–Dixit–Kumar Corollary 5.3 extend to the right half-plane?",
+          "value": "The question tests whether the printed boundary addend is compatible with the complex derivative limit of a series of oscillatory improper integrals."
+        },
+        "zh": {
+          "statement": "对每个非负整数 $k$ 和每个满足 $\\operatorname{Re}w>0$ 的复数 $w$，原式 (5.8) 是否成立？等式如下。\n\n$$\n\\lim_{z\\to 0}\\frac{d^k}{dz^k}S(P_{w,z})\n=\n(-2)^k S(Q_{k,w})+\n\\frac{(-2)^{k-2}}{iw}\\bigl(\\log^k(-iw)-\\log^k(iw)\\bigr).\n$$",
+          "title": "Chorge–Dixit–Kumar 推论 5.3 的余弦积分恒等式能否推广到右半平面？",
+          "value": "这道题检验原式的末项是否与振荡广义积分级数的复导数极限相容。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Shashank Chorge",
+          "Atul Dixit",
+          "Gaurav Kumar"
+        ],
+        "locator": "arXiv:2612.05967v1, §10(1), p. 34, final sentence, referring to Corollary 5.3, equation (5.8), p. 18.",
+        "path": "README.md",
+        "prior_credit": "Chorge, Dixit and Kumar present (5.8) for positive real w in Corollary 5.3 and ask about the right half-plane in §10(1). At the pinned revision, TrureTuring's result refutes the printed equality at k = 1 and w = 1, and corrected proves convergence and the identity obtained by removing its last addend throughout the right half-plane.",
+        "revision": "77404c16c1b924200bce4221837427bb1e872b5f",
+        "sha256": "d87dabbdedfc0e81102e6b05abd4111ee224216df843b0be5677b5ce0ee77084"
+      },
+      "state": "preparing",
+      "target_digest": "fbf0643a21f968094856ce75593d7fe651f65a469fef393e96fda6df06b87b65"
+    }
+  }
 }
